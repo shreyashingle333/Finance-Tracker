@@ -1,0 +1,134 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f0f4f8;
+  color: #1a202c;
+  min-height: 100vh;
+}
+
+.loading {
+  display: flex; align-items: center; justify-content: center;
+  height: 100vh; font-size: 1.2rem; color: #718096;
+}
+
+/* Header */
+.app-header {
+  background: linear-gradient(135deg, #1e3a5f, #2563eb);
+  color: white;
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+.app-header h1 { font-size: 2rem; font-weight: 700; }
+.app-header p { font-size: 0.95rem; opacity: 0.8; margin-top: 4px; }
+
+/* Main */
+.app-main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+/* Dashboard */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  text-align: center;
+}
+.card-icon { font-size: 2rem; }
+.card-label {
+  font-size: 0.85rem; color: #718096;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  margin: 0.5rem 0 0.25rem;
+}
+.card-value { font-size: 1.6rem; font-weight: 700; }
+
+/* Content Grid */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 1.5rem;
+}
+@media (max-width: 700px) { .content-grid { grid-template-columns: 1fr; } }
+
+/* Form Card */
+.form-card, .list-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.form-card h2, .list-card h2 {
+  font-size: 1.1rem; font-weight: 600;
+  margin-bottom: 1.25rem; color: #2d3748;
+  border-bottom: 2px solid #edf2f7;
+  padding-bottom: 0.75rem;
+}
+
+.form-card label {
+  display: block; font-size: 0.82rem; font-weight: 600;
+  color: #4a5568; margin-bottom: 4px; margin-top: 0.9rem;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.form-card label:first-of-type { margin-top: 0; }
+
+.form-card input, .form-card select {
+  width: 100%; padding: 0.55rem 0.75rem;
+  border: 1.5px solid #e2e8f0; border-radius: 8px;
+  font-size: 0.95rem; color: #2d3748; background: #f7fafc;
+  transition: border-color 0.2s;
+}
+.form-card input:focus, .form-card select:focus {
+  outline: none; border-color: #2563eb; background: white;
+}
+
+.error { color: #e53e3e; font-size: 0.85rem; margin-bottom: 0.75rem; }
+
+.submit-btn {
+  width: 100%; margin-top: 1.25rem; padding: 0.7rem;
+  border: none; border-radius: 8px; font-size: 0.95rem;
+  font-weight: 600; cursor: pointer; transition: opacity 0.2s, transform 0.1s;
+}
+.submit-btn:hover { opacity: 0.88; }
+.submit-btn:active { transform: scale(0.98); }
+.submit-btn.income { background: #22c55e; color: white; }
+.submit-btn.expense { background: #ef4444; color: white; }
+
+/* Transaction List */
+.count {
+  background: #edf2f7; border-radius: 99px;
+  font-size: 0.75rem; font-weight: 600; color: #4a5568;
+  padding: 2px 8px; margin-left: 6px;
+}
+.empty-msg { color: #a0aec0; font-size: 0.95rem; text-align: center; padding: 2rem 0; }
+
+.transaction-list { list-style: none; }
+.transaction-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid #f0f4f8;
+  transition: background 0.15s;
+  border-radius: 6px;
+}
+.transaction-item:hover { background: #f7fafc; }
+.transaction-item:last-child { border-bottom: none; }
+
+.tx-left { display: flex; flex-direction: column; gap: 2px; }
+.tx-title { font-size: 0.95rem; font-weight: 500; color: #2d3748; }
+.tx-meta { font-size: 0.78rem; color: #a0aec0; }
+
+.tx-right { display: flex; align-items: center; gap: 0.75rem; }
+.tx-amount { font-size: 1rem; font-weight: 700; }
+.transaction-item.income .tx-amount { color: #22c55e; }
+.transaction-item.expense .tx-amount { color: #ef4444; }
+
+.delete-btn {
+  background: none; border: none; cursor: pointer;
+  color: #cbd5e0; font-size: 0.85rem; padding: 4px 6px;
+  border-radius: 4px; transition: color 0.2s, background 0.2s;
+}
+.delete-btn:hover { color: #e53e3e; background: #fff5f5; }
